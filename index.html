@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Card Animation - VOXO Style</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Dynamic Color Ambient Glow Aura -->
+    <div id="ambient-glow" class="ambient-glow"></div>
+
+    <div class="app-container">
+        <!-- Main 3D Stage Scene (Cards Only) -->
+        <main class="scene-container">
+            <div class="carousel-3d" id="carousel">
+                
+                <!-- Card 1: Plum Breeze (Black Card + Volt & Pink Accents) -->
+                <div class="card-3d card-black card-plum active" data-index="0">
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <span class="card-tag tag-volt">PLUM BREEZE</span>
+                            <div class="card-icon-wrapper icon-pink">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Engineered for Satisfaction</h3>
+                            <p>Smooth, rich plum notes paired with clean airflow technology for dense vapor delivery.</p>
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">$14.90</span>
+                                    <span class="stat-label">Price</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">5.0 ★</span>
+                                    <span class="stat-label">Rating</span>
+                                </div>
+                            </div>
+                            <div class="preview-mini-graph graph-pink">
+                                <div class="bar" style="height: 60%"></div>
+                                <div class="bar" style="height: 85%"></div>
+                                <div class="bar" style="height: 45%"></div>
+                                <div class="bar" style="height: 95%"></div>
+                                <div class="bar" style="height: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="card-btn btn-volt">Shop Flavor <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Blue Mist (Black Card + Volt & Blue Accents) -->
+                <div class="card-3d card-black card-blue" data-index="1">
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <span class="card-tag tag-volt">BLUE MIST</span>
+                            <div class="card-icon-wrapper icon-blue">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Precision Airflow</h3>
+                            <p>Cool blueberry infusion with ultra-consistent mesh coils for maximum flavor clarity.</p>
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">$14.90</span>
+                                    <span class="stat-label">Price</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">4.9 ★</span>
+                                    <span class="stat-label">Rating</span>
+                                </div>
+                            </div>
+                            <div class="preview-mini-graph graph-blue">
+                                <div class="bar" style="height: 40%"></div>
+                                <div class="bar" style="height: 70%"></div>
+                                <div class="bar" style="height: 90%"></div>
+                                <div class="bar" style="height: 60%"></div>
+                                <div class="bar" style="height: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="card-btn btn-volt">Shop Flavor <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Volt Lime (White Card + Black & Volt Accents) -->
+                <div class="card-3d card-white card-volt-card" data-index="2">
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <span class="card-tag tag-black">VOLT LIME</span>
+                            <div class="card-icon-wrapper icon-black">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>High-Grade Ingredients</h3>
+                            <p>Electric citrus burst crafted with premium purity standards and leak-resistant casing.</p>
+                            <div class="card-stats stats-light">
+                                <div class="stat-item">
+                                    <span class="stat-value">$14.90</span>
+                                    <span class="stat-label">Price</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">5.0 ★</span>
+                                    <span class="stat-label">Rating</span>
+                                </div>
+                            </div>
+                            <div class="preview-mini-graph graph-volt">
+                                <div class="bar" style="height: 80%"></div>
+                                <div class="bar" style="height: 50%"></div>
+                                <div class="bar" style="height: 95%"></div>
+                                <div class="bar" style="height: 70%"></div>
+                                <div class="bar" style="height: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="card-btn btn-black">Shop Flavor <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Mint Wave (Black Card + Volt & Mint Accents) -->
+                <div class="card-3d card-black card-mint" data-index="3">
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <span class="card-tag tag-volt">MINT WAVE</span>
+                            <div class="card-icon-wrapper icon-mint">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Leak-Resistant Body</h3>
+                            <p>Spearmint freshness enclosed in a comfortable, ergonomic matte black chassis.</p>
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">$14.90</span>
+                                    <span class="stat-label">Price</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">4.9 ★</span>
+                                    <span class="stat-label">Rating</span>
+                                </div>
+                            </div>
+                            <div class="preview-mini-graph graph-mint">
+                                <div class="bar" style="height: 50%"></div>
+                                <div class="bar" style="height: 90%"></div>
+                                <div class="bar" style="height: 65%"></div>
+                                <div class="bar" style="height: 100%"></div>
+                                <div class="bar" style="height: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="card-btn btn-volt">Shop Flavor <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

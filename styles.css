@@ -1,0 +1,371 @@
+/* ==========================================================================
+   3D 4-Card Stage Animation - VOXO Aesthetic (#D3FF07 Gradient & #000000)
+   ========================================================================== */
+
+:root {
+    /* Main Brand Colors */
+    --color-bg-start: #EDFF66;    /* Vibrant Bright Volt */
+    --color-bg-main: #D3FF07;     /* Core Volt Electric Lime Yellow */
+    --color-bg-end: #A2E800;      /* Deep Volt Green Accent */
+    --color-black: #000000;       /* Obsidian Solid Black */
+    --color-black-card: #09090b;  /* Deep Matte Black Card */
+    --color-white: #ffffff;       /* Pure White */
+    
+    /* Flavor Accents */
+    --color-pink: #ec4899;        /* Plum Breeze */
+    --color-blue: #38bdf8;        /* Blue Mist */
+    --color-mint: #10b981;        /* Mint Wave */
+    --color-volt-accent: #d3ff07; /* Volt Lime */
+    
+    /* Stage geometry */
+    --card-width: 320px;
+    --card-height: 440px;
+    --stage-radius: 300px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+}
+
+body {
+    /* Smooth Multi-point Radial & Linear Volt Gradient Background */
+    background: radial-gradient(circle at 50% 20%, #F5FF99 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, #9EE300 0%, transparent 65%),
+                linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-main) 50%, var(--color-bg-end) 100%);
+    background-attachment: fixed;
+    color: var(--color-black);
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Background Particle Canvas */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Ambient Dynamic Gradient Lighting Aura */
+.ambient-glow {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, rgba(211, 255, 7, 0.15) 45%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+    animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* App Layout Container */
+.app-container {
+    position: relative;
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3D Scene Stage */
+.scene-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+    position: relative;
+    cursor: grab;
+}
+
+.scene-container:active {
+    cursor: grabbing;
+}
+
+.carousel-3d {
+    width: var(--card-width);
+    height: var(--card-height);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel-3d.dragging {
+    transition: none;
+}
+
+/* 3D Cards */
+.card-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    cursor: pointer;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+/* Cardinal positions in 3D perspective space */
+.card-3d[data-index="0"] { transform: rotateY(0deg) translateZ(var(--stage-radius)); }
+.card-3d[data-index="1"] { transform: rotateY(90deg) translateZ(var(--stage-radius)); }
+.card-3d[data-index="2"] { transform: rotateY(180deg) translateZ(var(--stage-radius)); }
+.card-3d[data-index="3"] { transform: rotateY(270deg) translateZ(var(--stage-radius)); }
+
+/* Black Card Styling */
+.card-black .card-inner {
+    background: var(--color-black-card);
+    color: var(--color-white);
+    border: 2px solid var(--color-black);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* White Card Styling */
+.card-white .card-inner {
+    background: var(--color-white);
+    color: var(--color-black);
+    border: 2px solid var(--color-black);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Active Card Highlighting */
+.card-3d.active .card-inner {
+    transform: scale(1.02);
+}
+
+.card-black.active .card-inner {
+    border-color: var(--color-volt-accent);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(211, 255, 7, 0.35);
+}
+
+.card-white.active .card-inner {
+    border-color: var(--color-black);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 255, 255, 0.6);
+}
+
+/* Hover State */
+.card-3d:hover .card-inner {
+    transform: translateY(-6px) scale(1.03);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tags & Badges */
+.card-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0.85rem;
+    border-radius: 50px;
+}
+
+.tag-volt {
+    background: var(--color-bg-main);
+    color: var(--color-black);
+}
+
+.tag-black {
+    background: var(--color-black);
+    color: var(--color-bg-main);
+}
+
+/* Icon Wrappers */
+.card-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.icon-pink { background: var(--color-pink); color: var(--color-white); }
+.icon-blue { background: var(--color-blue); color: var(--color-black); }
+.icon-black { background: var(--color-black); color: var(--color-bg-main); }
+.icon-mint { background: var(--color-mint); color: var(--color-black); }
+
+/* Card Body */
+.card-body {
+    margin: 1rem 0;
+}
+
+.card-black .card-body h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-white);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+}
+
+.card-white .card-body h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-black);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+}
+
+.card-black .card-body p {
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    line-height: 1.4;
+    margin-bottom: 1.2rem;
+}
+
+.card-white .card-body p {
+    font-size: 0.85rem;
+    color: #52525b;
+    line-height: 1.4;
+    margin-bottom: 1.2rem;
+}
+
+/* Card Stats */
+.card-stats {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stats-light {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Mini Bar Graph Visual */
+.preview-mini-graph {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 38px;
+    width: 100%;
+}
+
+.preview-mini-graph .bar {
+    flex: 1;
+    border-radius: 4px;
+}
+
+.graph-pink .bar { background: var(--color-pink); }
+.graph-blue .bar { background: var(--color-blue); }
+.graph-volt .bar { background: var(--color-black); }
+.graph-mint .bar { background: var(--color-mint); }
+
+/* Buttons */
+.card-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.btn-volt {
+    background: var(--color-bg-main);
+    color: var(--color-black);
+}
+
+.btn-volt:hover {
+    background: #e2ff42;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-black {
+    background: var(--color-black);
+    color: var(--color-white);
+}
+
+.btn-black:hover {
+    background: #18181b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card-btn i {
+    transition: transform 0.2s ease;
+}
+
+.card-btn:hover i {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    :root {
+        --card-width: 270px;
+        --card-height: 400px;
+        --stage-radius: 230px;
+    }
+}
